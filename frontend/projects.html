@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — ProManage Project Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">PM</div>
+        <div class="brand-text">
+          <h1>ProManage</h1>
+          <span>Project Management</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <div class="nav-section-label">Overview</div>
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="nav-section-label">Workspace</div>
+        <a href="projects.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tasks</span>
+        </a>
+        <a href="members.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Team Members</span>
+        </a>
+
+        <div class="nav-section-label">Insights</div>
+        <a href="reports.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>Reports &amp; Stats</span>
+        </a>
+        <a href="activities.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Activity Log</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status-pill">
+          <span id="apiStatusDot" class="status-dot"></span>
+          <span id="apiStatusText">Checking API...</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <h2>Project Management</h2>
+            <p>Create, organize, and track progress across all projects</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="addProjectBtn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>New Project</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Search & Status Filter Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="projectSearchInput" type="text" class="form-control" placeholder="Search projects by name or keyword..." />
+            </div>
+            <select id="projectStatusFilter" class="form-select filter-select" aria-label="Filter by Status">
+              <option value="All">All Statuses</option>
+              <option value="Planning">Planning</option>
+              <option value="In Progress">In Progress</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <button id="resetProjectFiltersBtn" class="btn btn-secondary btn-sm">Reset</button>
+          </div>
+          <div id="projectCountLabel" style="font-size:12.5px;color:var(--text-muted);font-weight:600;"></div>
+        </div>
+
+        <!-- Projects Table Card -->
+        <div class="card">
+          <div class="table-responsive" id="projectsTableContainer">
+            <div class="loading-state"><div class="spinner"></div>Loading projects from MongoDB...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Project Modal -->
+  <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="projectModalTitle">New Project</h3>
+        <button type="button" class="modal-close" data-close-modal="projectModal">&times;</button>
+      </div>
+      <form id="projectForm">
+        <div class="modal-body">
+          <input type="hidden" id="projectIdInput" />
+          <div class="form-group">
+            <label class="form-label" for="projectNameInput">Project Name <span class="required-star">*</span></label>
+            <input id="projectNameInput" type="text" class="form-control" placeholder="e.g., Website Development" required maxlength="200" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="projectDescInput">Description</label>
+            <textarea id="projectDescInput" class="form-control" rows="3" placeholder="Brief summary of goals and scope..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="projectStartInput">Start Date <span class="required-star">*</span></label>
+              <input id="projectStartInput" type="date" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="projectDueInput">Due Date <span class="required-star">*</span></label>
+              <input id="projectDueInput" type="date" class="form-control" required />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="projectStatusInput">Status <span class="required-star">*</span></label>
+            <select id="projectStatusInput" class="form-select" required>
+              <option value="Planning">Planning</option>
+              <option value="In Progress">In Progress</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Completed">Completed</option>
+            </select>
+            <div class="form-hint">Project progress % is calculated automatically from its tasks.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="projectModal">Cancel</button>
+          <button type="submit" id="saveProjectBtn" class="btn btn-primary">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Project Details & Associated Tasks Modal -->
+  <div id="projectDetailModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="projectDetailTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="projectDetailTitle">Project Details</h3>
+        <button type="button" class="modal-close" data-close-modal="projectDetailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="projectDetailBody">
+        <div class="loading-state"><div class="spinner"></div>Loading project details...</div>
+      </div>
+      <div class="modal-footer">
+        <a id="projectAddTaskLink" href="tasks.html" class="btn btn-primary">Manage Tasks</a>
+        <button type="button" class="btn btn-secondary" data-close-modal="projectDetailModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/projects.js"></script>
+</body>
+</html>

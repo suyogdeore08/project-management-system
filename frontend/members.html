@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Members — ProManage Project Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">PM</div>
+        <div class="brand-text">
+          <h1>ProManage</h1>
+          <span>Project Management</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <div class="nav-section-label">Overview</div>
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="nav-section-label">Workspace</div>
+        <a href="projects.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tasks</span>
+        </a>
+        <a href="members.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Team Members</span>
+        </a>
+
+        <div class="nav-section-label">Insights</div>
+        <a href="reports.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>Reports &amp; Stats</span>
+        </a>
+        <a href="activities.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Activity Log</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status-pill">
+          <span id="apiStatusDot" class="status-dot"></span>
+          <span id="apiStatusText">Checking API...</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <h2>Team Management</h2>
+            <p>Manage team members, roles, unique emails, and inspect assigned tasks</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="addMemberBtn" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>Add Member</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Search Toolbar -->
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="memberSearchInput" type="text" class="form-control" placeholder="Search members by name, role, or email..." />
+            </div>
+            <button id="resetMemberFiltersBtn" class="btn btn-secondary btn-sm">Reset</button>
+          </div>
+          <div id="memberCountLabel" style="font-size:12.5px;color:var(--text-muted);font-weight:600;"></div>
+        </div>
+
+        <!-- Team Members Table Card -->
+        <div class="card">
+          <div class="table-responsive" id="membersTableContainer">
+            <div class="loading-state"><div class="spinner"></div>Loading team members from MongoDB...</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Member Modal -->
+  <div id="memberModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="memberModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="memberModalTitle">Add Team Member</h3>
+        <button type="button" class="modal-close" data-close-modal="memberModal">&times;</button>
+      </div>
+      <form id="memberForm">
+        <div class="modal-body">
+          <input type="hidden" id="memberIdInput" />
+          <div class="form-group">
+            <label class="form-label" for="memberNameInput">Full Name <span class="required-star">*</span></label>
+            <input id="memberNameInput" type="text" class="form-control" placeholder="e.g., Mohit Patil" required maxlength="150" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="memberRoleInput">Role <span class="required-star">*</span></label>
+            <input id="memberRoleInput" type="text" class="form-control" placeholder="e.g., Full-Stack Developer" required maxlength="100" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label class="form-label" for="memberEmailInput">Email Address <span class="required-star">*</span></label>
+            <input id="memberEmailInput" type="email" class="form-control" placeholder="e.g., mohit@example.com" required maxlength="254" />
+            <div class="form-hint">Email addresses must be unique across all team members.</div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="memberModal">Cancel</button>
+          <button type="submit" id="saveMemberBtn" class="btn btn-primary">Save Member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assigned Tasks Modal -->
+  <div id="memberTasksModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="memberTasksTitle">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h3 id="memberTasksTitle">Assigned Tasks</h3>
+        <button type="button" class="modal-close" data-close-modal="memberTasksModal">&times;</button>
+      </div>
+      <div class="modal-body" id="memberTasksBody">
+        <div class="loading-state"><div class="spinner"></div>Loading assigned tasks...</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="memberTasksModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/members.js"></script>
+</body>
+</html>

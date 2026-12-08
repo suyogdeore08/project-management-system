@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reports &amp; Statistics — ProManage Project Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-logo">PM</div>
+        <div class="brand-text">
+          <h1>ProManage</h1>
+          <span>Project Management</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <div class="nav-section-label">Overview</div>
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="nav-section-label">Workspace</div>
+        <a href="projects.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Projects</span>
+        </a>
+        <a href="tasks.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Tasks</span>
+        </a>
+        <a href="members.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Team Members</span>
+        </a>
+
+        <div class="nav-section-label">Insights</div>
+        <a href="reports.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>Reports &amp; Stats</span>
+        </a>
+        <a href="activities.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Activity Log</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="api-status-pill">
+          <span id="apiStatusDot" class="status-dot"></span>
+          <span id="apiStatusText">Checking API...</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menuToggleBtn" class="menu-toggle-btn" aria-label="Toggle Menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <h2>Reports &amp; Statistics</h2>
+            <p>Live analytics on project completion, task distribution, and team workload</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="refreshReportsBtn" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            <span>Refresh Report</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <!-- Summary Metrics -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Projects</div>
+              <div class="stat-value" id="repTotalProjects">—</div>
+              <div class="stat-sub">All tracked initiatives</div>
+            </div>
+            <div class="stat-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Completed Projects</div>
+              <div class="stat-value" id="repCompletedProjects">—</div>
+              <div class="stat-sub">Marked Completed</div>
+            </div>
+            <div class="stat-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Active Projects</div>
+              <div class="stat-value" id="repActiveProjects">—</div>
+              <div class="stat-sub">Currently In Progress</div>
+            </div>
+            <div class="stat-icon cyan">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Overall Completion</div>
+              <div class="stat-value" id="repOverallProgress">—</div>
+              <div class="stat-sub">Global task completion</div>
+            </div>
+            <div class="stat-icon purple">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Total Tasks</div>
+              <div class="stat-value" id="repTotalTasks">—</div>
+              <div class="stat-sub">All project tasks</div>
+            </div>
+            <div class="stat-icon blue">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Completed Tasks</div>
+              <div class="stat-value" id="repCompletedTasks">—</div>
+              <div class="stat-sub">Tasks marked Completed</div>
+            </div>
+            <div class="stat-icon green">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Pending Tasks</div>
+              <div class="stat-value" id="repPendingTasks">—</div>
+              <div class="stat-sub">To Do + In Progress</div>
+            </div>
+            <div class="stat-icon amber">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div>
+              <div class="stat-label">Overdue Tasks</div>
+              <div class="stat-value" id="repOverdueTasks">—</div>
+              <div class="stat-sub">Requires immediate focus</div>
+            </div>
+            <div class="stat-icon red">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+          </div>
+        </section>
+
+        <!-- Charts Grid -->
+        <section class="grid-3">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tasks by Priority</h3>
+                <p class="card-subtitle">Low, Medium &amp; High breakdown</p>
+              </div>
+            </div>
+            <div class="card-body" id="reportPriorityChart">
+              <div class="loading-state"><div class="spinner"></div>Loading...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Tasks by Status</h3>
+                <p class="card-subtitle">To Do, In Progress &amp; Completed</p>
+              </div>
+            </div>
+            <div class="card-body" id="reportTaskStatusChart">
+              <div class="loading-state"><div class="spinner"></div>Loading...</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Projects by Status</h3>
+                <p class="card-subtitle">Lifecycle distribution</p>
+              </div>
+            </div>
+            <div class="card-body" id="reportProjectStatusChart">
+              <div class="loading-state"><div class="spinner"></div>Loading...</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Per-Project Progress Report Table -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Project Progress Breakdown</h3>
+              <p class="card-subtitle">Calculated automatically using (Completed Tasks / Total Tasks) &times; 100</p>
+            </div>
+          </div>
+          <div class="table-responsive" id="reportProgressTableContainer">
+            <div class="loading-state"><div class="spinner"></div>Loading project progress...</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
